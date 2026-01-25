@@ -9,9 +9,11 @@ Monorepo gerenciado com Turborepo para gerenciamento financeiro.
 ├── apps/
 │   └── (aplicações serão criadas aqui)
 ├── packages/
-│   └── (pacotes compartilhados serão criados aqui)
+│   └── database/          # Pacote de banco de dados com Prisma
+├── docker-compose.yml     # Configuração Docker para PostgreSQL
 ├── package.json
-└── turbo.json
+├── turbo.json
+└── CHANGELOG.md           # Histórico de mudanças
 ```
 
 ## Comandos Disponíveis
@@ -21,9 +23,35 @@ Monorepo gerenciado com Turborepo para gerenciamento financeiro.
 - `npm run lint` - Executa lint em todos os projetos
 - `npm run format` - Formata código com Prettier
 
-## Próximos Passos
+## Setup Inicial
 
-1. Criar aplicações em `apps/`
-2. Criar pacotes compartilhados em `packages/`
-3. Configurar dependências entre projetos conforme necessário
+### 1. Instalar Dependências
+
+```bash
+npm install
+```
+
+### 2. Configurar Banco de Dados
+
+1. Copie o arquivo `.env.example` para `.env` na raiz do projeto
+2. Ajuste as variáveis de ambiente conforme necessário
+3. Inicie o PostgreSQL via Docker:
+
+```bash
+docker-compose up -d
+```
+
+### 3. Configurar Prisma
+
+```bash
+cd packages/database
+npm run db:generate
+npm run db:push
+```
+
+Para mais informações sobre o package de banco de dados, consulte [packages/database/README.md](./packages/database/README.md).
+
+## Versionamento
+
+Consulte o [CHANGELOG.md](./CHANGELOG.md) para ver todas as mudanças e versões do projeto.
 

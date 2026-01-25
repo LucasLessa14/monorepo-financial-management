@@ -1,6 +1,6 @@
 {
   "name": "monorepo-financial-management",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
     "build": "turbo run build",
@@ -12,10 +12,9 @@
     "prettier": "^3.0.0",
     "turbo": "^2.0.0"
   },
-  "packageManager": "npm@10.0.0",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "pnpm": ">=9.0.0"
+  }
 }
 

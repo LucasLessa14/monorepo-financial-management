@@ -1,0 +1,60 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum CategoryType {
+    INCOME
+    EXPENSE
+    BOTH
+}
+
+enum TransactionType {
+    INCOME
+    EXPENSE
+}
+
+model Category {
+    id        String       @id @default(uuid())
+    name      String
+    type      CategoryType
+    color     String?
+    icon      String?
+    createdAt DateTime     @default(now()) @map("created_at")
+
+    transactions Transaction[]
+
+    @@map("categories")
+}
+
+model PaymentMethod {
+    id        String   @id @default(uuid())
+    name      String
+    createdAt DateTime @default(now()) @map("created_at")
+
+    transactions Transaction[]
+
+    @@map("payment_methods")
+}
+
+model Transaction {
+    id              String          @id @default(uuid())
+    description     String
+    type            TransactionType
+    amountEstimated Decimal         @map("amount_estimated") @db.Decimal(10, 2)
+    amountReal      Decimal?        @map("amount_real") @db.Decimal(10, 2)
+    competenceDate  DateTime        @map("competence_date") @db.Date
+    isRecurring     Boolean         @default(false) @map("is_recurring")
+    categoryId      String          @map("category_id")
+    paymentMethodId String          @map("payment_method_id")
+    createdAt       DateTime        @default(now()) @map("created_at")
+    updatedAt       DateTime        @updatedAt @map("updated_at")
+
+    category      Category      @relation(fields: [categoryId], references: [id])
+    paymentMethod PaymentMethod @relation(fields: [paymentMethodId], references: [id])
+
+    @@map("transactions")
+}
