@@ -1,5 +1,5 @@
 import { CategoryType } from "@prisma/client";
-import { prisma } from '../src/lib/prisma'
+import { prisma } from "../src/index";
 
 async function main() {
   console.log("🌱 Iniciando seed do banco de dados...");
@@ -65,5 +65,4 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
-
 

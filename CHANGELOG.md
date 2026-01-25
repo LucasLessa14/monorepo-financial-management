@@ -40,4 +40,46 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 [0.1.0]: https://github.com/yourusername/monorepo-financial-management/releases/tag/v0.1.0
 
+## [0.2.0] - 2025-01-25
+
+### Adicionado
+
+- **Setup inicial do Turborepo**: Configuração completa do monorepo com Turborepo 2.0
+- **Package de banco de dados compartilhado** (`@financial-management/database`):
+  - Migração do Prisma para package compartilhado
+  - Carregamento automático de variáveis de ambiente da raiz do projeto
+  - Exportação centralizada do Prisma Client configurado
+- **Aplicações**:
+  - `apps/api`: API Backend com conexão ao banco de dados
+  - `apps/reports`: Microsserviço de relatórios
+  - `apps/web`: Estrutura preparada para frontend
+- **Scripts de desenvolvimento**:
+  - `dev:api`, `dev:web`, `dev:reports`: Iniciar apps individualmente
+  - `test:db:api`, `test:db:reports`, `test:db:all`: Testes de conexão com banco de dados
+- **Scripts de limpeza e instalação**:
+  - `clean:modules`: Remove todos os node_modules
+  - `clean:cache`: Remove cache do Turbo e pnpm store
+  - `clean`: Limpeza completa
+  - `reinstall`: Limpa e reinstala dependências
+
+### Alterado
+
+- **Centralização de variáveis de ambiente**: Todas as variáveis agora ficam no `.env` da raiz
+- **Turbo.json**: Atualizado de `pipeline` para `tasks` (compatível com Turborepo 2.0)
+
+### Removido
+
+- Arquivos `.env` dos apps (centralizados na raiz)
+- Script `install:all` (redundante com `pnpm install`)
+- Script shell `clean.sh` (substituído por scripts npm)
+
+### Técnico
+
+- Configuração de workspaces do pnpm
+- Integração do Prisma Client com adapter PostgreSQL
+- Pool de conexões configurado para melhor performance
+- Graceful shutdown para conexões do banco de dados
+
+[0.2.0]: https://github.com/yourusername/monorepo-financial-management/releases/tag/v0.2.0
+
 

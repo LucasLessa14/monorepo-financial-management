@@ -1,12 +1,28 @@
 {
   "name": "monorepo-financial-management",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "dev:api": "turbo run dev --filter=@financial-management/api",
+    "dev:web": "turbo run dev --filter=@financial-management/web",
+    "dev:reports": "turbo run dev --filter=@financial-management/reports",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "clean:modules": "pnpm -r exec rm -rf node_modules && rm -rf node_modules",
+    "clean:cache": "rm -rf .turbo && pnpm store prune",
+    "clean": "pnpm clean:modules && pnpm clean:cache",
+    "reinstall": "pnpm clean && pnpm install",
+    "db:generate": "turbo run db:generate --filter=@financial-management/database",
+    "db:push": "turbo run db:push --filter=@financial-management/database",
+    "db:migrate": "turbo run db:migrate --filter=@financial-management/database",
+    "db:migrate:deploy": "turbo run db:migrate:deploy --filter=@financial-management/database",
+    "db:studio": "turbo run db:studio --filter=@financial-management/database",
+    "db:seed": "turbo run db:seed --filter=@financial-management/database",
+    "test:db:api": "turbo run test:db --filter=@financial-management/api",
+    "test:db:reports": "turbo run test:db --filter=@financial-management/reports",
+    "test:db:all": "turbo run test:db --filter=@financial-management/api --filter=@financial-management/reports"
   },
   "devDependencies": {
     "prettier": "^3.0.0",

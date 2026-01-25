@@ -1,0 +1,7 @@
+data
+.nx
+.github
+node_modules
+dockerfiles
+config
+scripts

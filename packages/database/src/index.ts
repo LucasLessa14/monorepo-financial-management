@@ -1,7 +1,10 @@
-import "dotenv/config";
+import { config } from "dotenv";
+import { resolve } from "path";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
+
+config({ path: resolve(__dirname, "../../../.env") });
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -37,3 +40,6 @@ const gracefulShutdown = async () => {
 process.on("beforeExit", gracefulShutdown);
 process.on("SIGINT", gracefulShutdown);
 process.on("SIGTERM", gracefulShutdown);
+
+export * from "@prisma/client";
+

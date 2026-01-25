@@ -42,3 +42,6 @@ yarn-error.log*
 # Prisma
 packages/*/prisma/migrations/
 
+# Personal notes
+docs/sample-queries.sql
+

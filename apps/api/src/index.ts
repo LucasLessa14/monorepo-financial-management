@@ -1,2 +1,2 @@
-export { prisma } from "./lib/prisma";
-export * from "@prisma/client";
+export { prisma } from "@financial-management/database";
+export * from "@financial-management/database";
