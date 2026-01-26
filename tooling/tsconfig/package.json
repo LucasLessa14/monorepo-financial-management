@@ -1,0 +1,16 @@
+{
+  "name": "@financial-management/tsconfig",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Configurações compartilhadas do TypeScript para o monorepo Financial Management",
+  "files": [
+    "base.json",
+    "nodejs.json",
+    "nextjs.json"
+  ],
+  "exports": {
+    "./library.json": "./library.json",
+    "./nodejs.json": "./nodejs.json",
+    "./nextjs.json": "./nextjs.json"
+  }
+}
