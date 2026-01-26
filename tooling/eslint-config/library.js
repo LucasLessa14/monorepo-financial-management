@@ -1,7 +1,7 @@
 /** @typedef {import("eslint").Linter.Config} ESLintConfig */
 
-import js from '@eslint/js';
 import prettierConfig from 'eslint-config-prettier';
+import js from '@eslint/js';
 
 /** @type {ESLintConfig[]} */
 const config = [

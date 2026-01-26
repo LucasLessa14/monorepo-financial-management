@@ -81,5 +81,3 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Graceful shutdown para conexões do banco de dados
 
 [0.2.0]: https://github.com/yourusername/monorepo-financial-management/releases/tag/v0.2.0
-
-
