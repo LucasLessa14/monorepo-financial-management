@@ -9,7 +9,11 @@
     "dev:web": "turbo run dev --filter=@financial-management/web",
     "dev:reports": "turbo run dev --filter=@financial-management/reports",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "lint:fix": "turbo run lint --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
+    "type-check": "turbo run type-check",
+    "prepare": "husky install",
     "clean:modules": "pnpm -r exec rm -rf node_modules && rm -rf node_modules",
     "clean:cache": "rm -rf .turbo && pnpm store prune",
     "clean": "pnpm clean:modules && pnpm clean:cache",
@@ -25,8 +29,17 @@
     "test:db:all": "turbo run test:db --filter=@financial-management/api --filter=@financial-management/reports"
   },
   "devDependencies": {
+    "@commitlint/cli": "^18.4.4",
+    "@commitlint/config-conventional": "^18.4.4",
+    "@typescript-eslint/eslint-plugin": "^6.13.1",
+    "@typescript-eslint/parser": "^6.13.1",
+    "eslint": "^8.54.0",
+    "eslint-config-prettier": "^9.0.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.1.0",
     "prettier": "^3.0.0",
-    "turbo": "^2.0.0"
+    "turbo": "^2.0.0",
+    "typescript": "^5.3.3"
   },
   "packageManager": "pnpm@9.0.0",
   "engines": {

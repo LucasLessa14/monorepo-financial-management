@@ -43,5 +43,9 @@ yarn-error.log*
 packages/*/prisma/migrations/
 
 # Personal notes
-docs/sample-queries.sql
+docs/personal-files/*
+
+# Husky
+.husky/_/
+
 

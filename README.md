@@ -27,7 +27,10 @@ Monorepo gerenciado com Turborepo para gerenciamento financeiro.
 - `pnpm run dev:web` - Inicia apenas o frontend web
 - `pnpm run dev:reports` - Inicia apenas o microsserviço de relatórios
 - `pnpm run lint` - Executa lint em todos os projetos
+- `pnpm run lint:fix` - Corrige problemas de lint automaticamente
 - `pnpm run format` - Formata código com Prettier
+- `pnpm run format:check` - Verifica formatação (sem modificar)
+- `pnpm run type-check` - Verifica tipos TypeScript
 
 ### Instalação e Limpeza
 - `pnpm install` - Instala todas as dependências do monorepo
@@ -85,6 +88,42 @@ pnpm run db:seed
 ```
 
 Para mais informações sobre o package de banco de dados, consulte [packages/database/README.md](./packages/database/README.md).
+
+## Padrões de Desenvolvimento
+
+Este projeto segue padrões profissionais de desenvolvimento. Consulte o [CONTRIBUTING.md](./CONTRIBUTING.md) para detalhes completos.
+
+### Resumo dos Padrões
+
+- **Commits**: [Conventional Commits](https://www.conventionalcommits.org/)
+- **Branches**: GitHub Flow
+- **Versionamento**: [Semantic Versioning](https://semver.org/)
+- **Code Style**: ESLint + Prettier
+- **Git Hooks**: Husky + lint-staged + commitlint
+
+### Comandos de Qualidade
+
+```bash
+# Formatar código
+pnpm run format
+
+# Verificar formatação (sem modificar)
+pnpm run format:check
+
+# Executar lint
+pnpm run lint
+
+# Corrigir problemas de lint automaticamente
+pnpm run lint:fix
+
+# Verificar tipos TypeScript
+pnpm run type-check
+```
+
+### Git Hooks Automáticos
+
+- **pre-commit**: Executa lint-staged (lint + format nos arquivos staged)
+- **commit-msg**: Valida formato das mensagens de commit (Conventional Commits)
 
 ## Versionamento
 
