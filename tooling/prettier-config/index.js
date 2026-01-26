@@ -2,16 +2,28 @@
 
 /** @type {PrettierConfig} */
 const prettierConfig = {
-  singleQuote: false,
+  singleQuote: true,
   tabWidth: 2,
   semi: true,
-  trailingComma: 'es5',
-  printWidth: 100,
-  arrowParens: 'always',
+  trailingComma: "all",
+  printWidth: 80,
+  arrowParens: "always",
   jsxSingleQuote: false,
   bracketSpacing: true,
-  endOfLine: 'lf',
+  endOfLine: "auto",
   bracketSameLine: false,
+  plugins: ["@ianvs/prettier-plugin-sort-imports"],
+  importOrder: [
+    "^react$",
+    "^react/(.*)$",
+    "^next",
+    "^[a-z]",
+    "^@(?!/)(.*)$",
+    "^@/(.*)$",
+    "^src/",
+    "^[./]",
+  ],
+  importOrderParserPlugins: ["typescript", "jsx", "decorators-legacy"],
 };
 
 export default prettierConfig;
