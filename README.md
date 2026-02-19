@@ -21,6 +21,7 @@ Monorepo gerenciado com Turborepo para gerenciamento financeiro.
 ## Comandos Disponíveis
 
 ### Desenvolvimento
+
 - `pnpm run build` - Build de todos os apps e packages
 - `pnpm run dev` - Inicia modo desenvolvimento de todos os apps
 - `pnpm run dev:api` - Inicia apenas a API
@@ -33,11 +34,13 @@ Monorepo gerenciado com Turborepo para gerenciamento financeiro.
 - `pnpm run type-check` - Verifica tipos TypeScript
 
 ### Instalação e Limpeza
+
 - `pnpm install` - Instala todas as dependências do monorepo
 - `pnpm run clean` - Limpeza completa (módulos + cache)
-- `pnpm run reinstall` - Limpeza completa e reinstalação das dependências 
+- `pnpm run reinstall` - Limpeza completa e reinstalação das dependências
 
 ### Banco de Dados
+
 - `pnpm run db:generate` - Gera o cliente Prisma
 - `pnpm run db:push` - Aplica mudanças do schema ao banco (desenvolvimento)
 - `pnpm run db:migrate` - Cria uma nova migração
@@ -46,6 +49,7 @@ Monorepo gerenciado com Turborepo para gerenciamento financeiro.
 - `pnpm run db:seed` - Executa o seed do banco de dados
 
 ### Testes de Conexão
+
 - `pnpm run test:db:api` - Testa conexão com banco de dados na API
 - `pnpm run test:db:reports` - Testa conexão com banco de dados no microsserviço de relatórios
 
@@ -128,4 +132,3 @@ pnpm run type-check
 ## Versionamento
 
 Consulte o [CHANGELOG.md](./CHANGELOG.md) para ver todas as mudanças e versões do projeto.
-

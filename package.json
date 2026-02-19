@@ -2,16 +2,17 @@
   "name": "monorepo-financial-management",
   "version": "0.2.0",
   "private": true,
+  "prettier": "@financial-management/prettier-config",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "dev:api": "turbo run dev --filter=@financial-management/api",
     "dev:web": "turbo run dev --filter=@financial-management/web",
     "dev:reports": "turbo run dev --filter=@financial-management/reports",
-    "lint": "turbo run lint",
-    "lint:fix": "turbo run lint --fix",
-    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
+    "lint": "pnpm --filter @financial-management/api lint && pnpm --filter @financial-management/reports lint",
+    "lint:fix": "pnpm --filter @financial-management/api lint:fix && pnpm --filter @financial-management/reports lint:fix",
+    "format": "prettier --check \"apps/**/*.{js,jsx,ts,tsx,json,css,scss,md}\" \"packages/**/*.{js,jsx,ts,tsx,json,md}\" \"tooling/**/*.{js,mjs,json,md}\" \"*.{js,mjs,json,md}\" \"docs/**/*.md\"",
+    "format:fix": "prettier --write \"apps/**/*.{js,jsx,ts,tsx,json,css,scss,md}\" \"packages/**/*.{js,jsx,ts,tsx,json,md}\" \"tooling/**/*.{js,mjs,json,md}\" \"*.{js,mjs,json,md}\" \"docs/**/*.md\"",
     "type-check": "turbo run type-check",
     "prepare": "husky install",
     "clean:modules": "pnpm -r exec rm -rf node_modules && rm -rf node_modules",
@@ -31,9 +32,7 @@
   "devDependencies": {
     "@commitlint/cli": "^18.4.4",
     "@commitlint/config-conventional": "^18.4.4",
-    "@typescript-eslint/eslint-plugin": "^6.13.1",
-    "@typescript-eslint/parser": "^6.13.1",
-    "eslint": "^8.54.0",
+    "eslint": "^9.39.2",
     "eslint-config-prettier": "^9.0.0",
     "husky": "^8.0.3",
     "lint-staged": "^15.1.0",
@@ -46,4 +45,3 @@
     "pnpm": ">=9.0.0"
   }
 }
-

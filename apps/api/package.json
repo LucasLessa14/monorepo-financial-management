@@ -2,21 +2,29 @@
   "name": "@financial-management/api",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
+  "prettier": "@financial-management/prettier-config",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "test:db": "tsx src/test-db-connection.ts"
+    "test:db": "tsx src/test-db-connection.ts",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@financial-management/database": "workspace:*",
     "dotenv": "^17.2.3"
   },
   "devDependencies": {
+    "@financial-management/eslint-config": "workspace:*",
+    "@financial-management/prettier-config": "workspace:*",
+    "@financial-management/tsconfig": "workspace:*",
     "@types/node": "^20.11.0",
     "tsx": "^4.7.0",
     "typescript": "^5.3.3"
   }
 }
-

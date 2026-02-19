@@ -7,11 +7,13 @@
 ### Analogia Simples
 
 Imagine que você tem um **porteiro automático** que verifica algumas coisas antes de você entrar no prédio:
+
 - Verifica se você está usando máscara ✅
 - Verifica se você tem autorização ✅
 - Se algo estiver errado, ele te impede de entrar ❌
 
 O Husky faz algo similar, mas para seus commits:
+
 - Verifica se o código está formatado ✅
 - Verifica se não tem erros de lint ✅
 - Verifica se a mensagem de commit está no formato correto ✅
@@ -31,6 +33,7 @@ O Git tem pontos de "gancho" (hooks) onde você pode executar scripts:
 ### 2. O que o Husky Faz?
 
 O Husky **instala e gerencia** esses hooks automaticamente. Sem Husky, você teria que:
+
 1. Criar scripts manualmente em `.git/hooks/`
 2. Torná-los executáveis
 3. Gerenciar manualmente
@@ -44,11 +47,13 @@ Com Husky, você apenas cria arquivos em `.husky/` e ele cuida do resto!
 **Arquivo:** `.husky/pre-commit`
 
 **O que faz:**
+
 ```bash
 pnpm lint-staged
 ```
 
 **Fluxo:**
+
 1. Você faz `git add .` e `git commit -m "mensagem"`
 2. **ANTES** do commit ser criado, o hook executa
 3. O `lint-staged` roda apenas nos arquivos que você modificou
@@ -81,11 +86,13 @@ git commit -m "feat: add test"
 **Arquivo:** `.husky/commit-msg`
 
 **O que faz:**
+
 ```bash
 pnpm commitlint --edit "$1"
 ```
 
 **Fluxo:**
+
 1. Você faz `git commit -m "sua mensagem"`
 2. **ANTES** do commit ser criado, o hook valida a mensagem
 3. O `commitlint` verifica se a mensagem segue o padrão Conventional Commits
@@ -119,16 +126,17 @@ Define **o que executar** em cada tipo de arquivo:
 ```json
 {
   "*.{ts,tsx}": [
-    "eslint --fix",      // Corrige erros de lint
-    "prettier --write"   // Formata o código
+    "eslint --fix", // Corrige erros de lint
+    "prettier --write" // Formata o código
   ],
   "*.{json,md}": [
-    "prettier --write"   // Apenas formata
+    "prettier --write" // Apenas formata
   ]
 }
 ```
 
 **Por que apenas arquivos modificados?**
+
 - Mais rápido (não processa todo o projeto)
 - Apenas valida o que você está commitando
 
@@ -180,6 +188,7 @@ git commit -m "feat(api): add new endpoint"
 ### Instalação Automática
 
 No `package.json`:
+
 ```json
 {
   "scripts": {
@@ -189,6 +198,7 @@ No `package.json`:
 ```
 
 Quando você roda `pnpm install`, o script `prepare` executa automaticamente e:
+
 1. Cria a estrutura `.husky/`
 2. Instala os hooks no Git
 3. Torna os scripts executáveis
@@ -218,18 +228,22 @@ Quando você faz `git commit`, o Git procura por hooks em `.git/hooks/` e os exe
 ## Vantagens
 
 ### ✅ Automatização
+
 - Não precisa lembrar de rodar `prettier` ou `eslint` manualmente
 - Código sempre formatado antes de commitar
 
 ### ✅ Consistência
+
 - Todos os commits seguem o mesmo padrão
 - Mensagens de commit padronizadas
 
 ### ✅ Qualidade
+
 - Erros são detectados antes do commit
 - Código mal formatado não entra no repositório
 
 ### ✅ Colaboração
+
 - Todos os desenvolvedores seguem os mesmos padrões
 - Histórico do Git mais limpo e organizado
 
@@ -257,4 +271,3 @@ git commit -n -m "mensagem"
 - **Qualidade**: Garante que apenas código bom seja commitado
 
 **Resultado:** Código sempre formatado e commits sempre padronizados! 🎉
-

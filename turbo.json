@@ -4,7 +4,13 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "dist/**", "build/**", "node_modules/.prisma/**"]
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**",
+        "build/**",
+        "node_modules/.prisma/**"
+      ]
     },
     "db:generate": {
       "cache": false,
@@ -54,4 +60,3 @@
     }
   }
 }
-

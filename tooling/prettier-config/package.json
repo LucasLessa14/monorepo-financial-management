@@ -1,0 +1,17 @@
+{
+  "name": "@financial-management/prettier-config",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Configuração compartilhada do Prettier para o monorepo Financial Management",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "devDependencies": {
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.0"
+  }
+}

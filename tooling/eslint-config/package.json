@@ -1,0 +1,30 @@
+{
+  "name": "@financial-management/eslint-config",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Configurações ESLint otimizadas para Node.js, Next.js e bibliotecas no monorepo Financial Management",
+  "exports": {
+    "./library": "./library.js",
+    "./nodejs": "./nodejs.js",
+    "./nextjs": "./nextjs.js"
+  },
+  "files": [
+    "library.js",
+    "nodejs.js",
+    "nextjs.js"
+  ],
+  "dependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@eslint/js": "^9.39.1",
+    "@next/eslint-plugin-next": "15.2.2",
+    "eslint-config-next": "15.2.2",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "typescript-eslint": "^8.46.4"
+  },
+  "peerDependencies": {
+    "eslint": "^9"
+  }
+}
